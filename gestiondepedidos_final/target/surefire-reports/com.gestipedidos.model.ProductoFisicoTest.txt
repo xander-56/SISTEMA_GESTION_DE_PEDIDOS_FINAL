@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.gestipedidos.model.ProductoFisicoTest
+-------------------------------------------------------------------------------
+Tests run: 34, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.058 s -- in com.gestipedidos.model.ProductoFisicoTest

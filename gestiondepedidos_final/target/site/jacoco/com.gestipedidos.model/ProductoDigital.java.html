@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductoDigital.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema de Gestión de Pedidos</a> &gt; <a href="index.source.html" class="el_package">com.gestipedidos.model</a> &gt; <span class="el_source">ProductoDigital.java</span></div><h1>ProductoDigital.java</h1><pre class="source lang-java linenums">package com.gestipedidos.model;
+
+
+public class ProductoDigital extends Producto {
+    private double tamanioDescarga; 
+    private String tipoLicencia;
+    private String tipoIVA; 
+    
+    public ProductoDigital(String id, String nombre, double precioBase, 
+                           double tamanioDescarga, String tipoLicencia, String tipoIVA) {
+<span class="fc" id="L11">        super(id, nombre, precioBase);</span>
+<span class="fc bfc" id="L12" title="All 2 branches covered.">        if (tamanioDescarga &lt; 0) throw new IllegalArgumentException(&quot;Tamaño no puede ser negativo&quot;);</span>
+<span class="fc" id="L13">        this.tamanioDescarga = tamanioDescarga;</span>
+<span class="fc" id="L14">        this.tipoLicencia = tipoLicencia;</span>
+<span class="fc" id="L15">        this.tipoIVA = tipoIVA;</span>
+<span class="fc" id="L16">    }</span>
+    
+    private double getPorcentajeIVA() {
+<span class="fc bfc" id="L19" title="All 3 branches covered.">        switch (tipoIVA.toUpperCase()) {</span>
+<span class="fc" id="L20">            case &quot;REDUCIDO&quot;: return 0.10;</span>
+<span class="fc" id="L21">            case &quot;SUPER&quot;: return 0.04;</span>
+            case &quot;GENERAL&quot;:
+<span class="fc" id="L23">            default: return 0.21;</span>
+        }
+    }
+    
+    @Override
+    public double calcularPrecioFinal() {
+<span class="fc" id="L29">        double iva = getPorcentajeIVA();</span>
+<span class="fc" id="L30">        return getPrecioBase() * (1 + iva);</span>
+    }
+    
+<span class="fc" id="L33">    public double getTamanioDescarga() { return tamanioDescarga; }</span>
+    public void setTamanioDescarga(double tamanioDescarga) {
+<span class="fc bfc" id="L35" title="All 2 branches covered.">    if (tamanioDescarga &lt; 0) {</span>
+<span class="fc" id="L36">        throw new IllegalArgumentException(&quot;El tamaño de descarga no puede ser negativo&quot;);</span>
+    }
+<span class="fc" id="L38">    this.tamanioDescarga = tamanioDescarga;</span>
+<span class="fc" id="L39">}</span>
+<span class="fc" id="L40">    public String getTipoLicencia() { return tipoLicencia; }</span>
+<span class="fc" id="L41">    public void setTipoLicencia(String tipoLicencia) { this.tipoLicencia = tipoLicencia; }</span>
+    
+<span class="fc" id="L43">    public String getTipoIVA() { return tipoIVA; }</span>
+<span class="fc" id="L44">    public void setTipoIVA(String tipoIVA) { this.tipoIVA = tipoIVA; }</span>
+    
+    @Override
+    public String toString() {
+<span class="fc" id="L48">        return getNombre() + &quot; (Digital) - &quot; + calcularPrecioFinal() + &quot;€ (IVA &quot; + (getPorcentajeIVA()*100) + &quot;%)&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

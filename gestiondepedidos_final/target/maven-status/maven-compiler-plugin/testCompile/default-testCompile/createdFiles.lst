@@ -1,0 +1,5 @@
+com\gestipedidos\model\ProductoFisicoTest.class
+com\gestipedidos\model\ClienteTest.class
+com\gestipedidos\model\ProductoDigitalTest.class
+com\gestipedidos\service\TiendaIntegrationTest.class
+com\gestipedidos\model\PedidoTest.class

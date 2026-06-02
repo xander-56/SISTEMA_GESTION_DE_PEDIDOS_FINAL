@@ -1,0 +1,8 @@
+com\gestipedidos\model\Factura.class
+com\gestipedidos\model\Cliente.class
+com\gestipedidos\model\ProductoFisico.class
+com\gestipedidos\service\Tienda.class
+com\gestipedidos\model\Pedido.class
+com\gestipedidos\model\Producto.class
+com\gestipedidos\Main.class
+com\gestipedidos\model\ProductoDigital.class

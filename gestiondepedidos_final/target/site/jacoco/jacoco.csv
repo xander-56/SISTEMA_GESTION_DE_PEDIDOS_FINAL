@@ -1,0 +1,9 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Sistema de Gestión de Pedidos,com.gestipedidos.service,Tienda,0,112,0,12,0,25,0,10,0,4
+Sistema de Gestión de Pedidos,com.gestipedidos.model,Cliente,2,106,1,5,0,28,1,19,0,17
+Sistema de Gestión de Pedidos,com.gestipedidos.model,Factura,6,134,0,0,1,26,1,5,1,5
+Sistema de Gestión de Pedidos,com.gestipedidos.model,Pedido,49,77,2,8,12,22,3,11,2,7
+Sistema de Gestión de Pedidos,com.gestipedidos.model,Producto,11,57,1,7,1,17,2,10,1,7
+Sistema de Gestión de Pedidos,com.gestipedidos.model,ProductoDigital,0,90,0,7,0,22,0,14,0,10
+Sistema de Gestión de Pedidos,com.gestipedidos.model,ProductoFisico,0,74,0,7,0,18,0,12,0,8
+Sistema de Gestión de Pedidos,com.gestipedidos,Main,74,0,0,0,15,0,2,0,2,0

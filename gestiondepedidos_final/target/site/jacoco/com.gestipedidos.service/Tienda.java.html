@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Tienda.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Sistema de Gestión de Pedidos</a> &gt; <a href="index.source.html" class="el_package">com.gestipedidos.service</a> &gt; <span class="el_source">Tienda.java</span></div><h1>Tienda.java</h1><pre class="source lang-java linenums">package com.gestipedidos.service;
+
+import com.gestipedidos.model.*;
+
+/**
+ * Clase orquestadora que coordina el proceso de venta entre cliente, pedido y factura.
+ * &lt;p&gt;
+ * La tienda es el componente central del sistema. Se encarga de:
+ * &lt;ul&gt;
+ *   &lt;li&gt;Validar que el pedido sea correcto (no vacío)&lt;/li&gt;
+ *   &lt;li&gt;Calcular el IVA total de los productos digitales&lt;/li&gt;
+ *   &lt;li&gt;Calcular los costes de envío de los productos físicos&lt;/li&gt;
+ *   &lt;li&gt;Aplicar descuentos por fidelidad del cliente&lt;/li&gt;
+ *   &lt;li&gt;Generar la factura correspondiente&lt;/li&gt;
+ * &lt;/ul&gt;
+ * &lt;/p&gt;
+ * 
+ * @author Tu Nombre
+ * @version 2.0
+ * @see Factura
+ * @see Pedido
+ * @see Cliente
+ */
+<span class="fc" id="L24">public class Tienda {</span>
+    
+
+    /**
+     * Realiza una venta completa, generando una factura con todos los desgloses.
+     * 
+     * @param cliente Cliente que realiza la compra (no puede ser null)
+     * @param pedido Pedido con los productos (no puede estar vacío)
+     * @return Factura generada con el desglose completo
+     * @throws IllegalArgumentException si el pedido es null o está vacío
+     */
+    public Factura realizarVenta(Cliente cliente, Pedido pedido) {
+<span class="fc bfc" id="L36" title="All 4 branches covered.">        if (pedido == null || pedido.isEmpty()) {</span>
+<span class="fc" id="L37">            throw new IllegalArgumentException(&quot;No se puede procesar un pedido vacío&quot;);</span>
+        }
+        
+<span class="fc" id="L40">        double totalBruto = pedido.calcularTotal();</span>
+        
+<span class="fc" id="L42">        double porcentajeDescuento = cliente.getPorcentajeDescuento();</span>
+<span class="fc" id="L43">        double descuento = totalBruto * porcentajeDescuento;</span>
+        
+<span class="fc" id="L45">        double totalIva = calcularIvaTotal(pedido);</span>
+<span class="fc" id="L46">        double totalEnvio = calcularEnvioTotal(pedido);</span>
+<span class="fc" id="L47">        double totalNeto = totalBruto - totalIva - totalEnvio;</span>
+        
+<span class="fc" id="L49">        double totalConDescuento = totalNeto * (1 - porcentajeDescuento);</span>
+        
+<span class="fc" id="L51">        double totalFinal = totalConDescuento + totalIva + totalEnvio;</span>
+        
+<span class="fc" id="L53">        Factura factura = new Factura(cliente, totalNeto, totalIva, totalEnvio, descuento, totalFinal);</span>
+        
+<span class="fc" id="L55">        return factura;</span>
+    }
+    
+    /**
+     * Calcula el IVA total del pedido sumando el IVA de cada producto digital.
+     * 
+     * @param pedido Pedido a analizar
+     * @return Suma total del IVA de todos los productos digitales
+     */
+    private double calcularIvaTotal(Pedido pedido) {
+<span class="fc" id="L65">        double ivaTotal = 0;</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">        for (Producto p : pedido.getProductos()) {</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">            if (p instanceof ProductoDigital) {</span>
+                // El IVA ya está incluido en el precio final del producto digital
+                // Para desglosar necesitaríamos más lógica, simplificamos
+<span class="fc" id="L70">                ivaTotal += p.getPrecioBase() * 0.21; // Ejemplo</span>
+            }
+<span class="fc" id="L72">        }</span>
+<span class="fc" id="L73">        return ivaTotal;</span>
+    }
+    
+    /**
+     * Calcula el coste de envío total del pedido sumando el coste de cada producto físico.
+     * 
+     * @param pedido Pedido a analizar
+     * @return Suma total de los costes de envío
+     */
+    private double calcularEnvioTotal(Pedido pedido) {
+<span class="fc" id="L83">        double envioTotal = 0;</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">        for (Producto p : pedido.getProductos()) {</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">            if (p instanceof ProductoFisico) {</span>
+<span class="fc" id="L86">                envioTotal += ((ProductoFisico) p).calcularCosteEnvio();</span>
+            }
+<span class="fc" id="L88">        }</span>
+<span class="fc" id="L89">        return envioTotal;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

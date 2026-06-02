@@ -1,0 +1,6 @@
+projectKey=com.gestipedidos:sistema-gestion-pedidos
+serverUrl=http://localhost:9000
+serverVersion=26.5.0.122743
+dashboardUrl=http://localhost:9000/dashboard?id=com.gestipedidos%3Asistema-gestion-pedidos
+ceTaskId=adfb9969-43e4-4dd7-8482-fed8a009dedd
+ceTaskUrl=http://localhost:9000/api/ce/task?id=adfb9969-43e4-4dd7-8482-fed8a009dedd
